@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
     <meta name="description" content="Git Mastery - Interactive Git learning tool with flashcards, practice terminal, and quizzes." />
     <meta name="keywords" content="git, git mastery, learn git, git commands, git flashcards, git quiz, git practice, git tutorial" />
     <title>Git Mastery | Learn Git with Flashcards, Practice, and Quizzes</title>
@@ -13,6 +14,15 @@
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => console.log('Service Worker registered:', registration))
+            .catch(error => console.error('Service Worker registration failed:', error));
+        });
+      }
+    </script>
     <script src="src/index.tsx" type="module"></script>
   </body>
 </html>
